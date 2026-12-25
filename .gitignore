@@ -18,3 +18,9 @@ __pycache__/
 # Secrets and system files
 .env
 .DS_Store
+
+# Notebook working folders
+openi_raw/
+openi_data/
+weights/
+output/
