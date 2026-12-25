@@ -17,6 +17,18 @@ Chest X-ray diagnosis classification on the public Open-I dataset, using the cla
 - Patches MedViLL's script for current PyTorch and single-GPU use
 - Trains for 3 epochs and shows validation AUC and F1
 
+## Results
+One run of 3 epochs with `--lr 3e-5 --weight_classes 0`, scored on the validation split:
+
+| Micro AUC | Macro AUC | Micro F1 | Macro F1 |
+|---|---|---|---|
+| 0.945 | 0.833 | 0.734 | 0.218 |
+
+The script's default settings (learning rate 1e-4, rare-label weighting) gave a macro AUC of 0.54.
+The low macro F1 shows that many rarer labels are still missed. A text-only TF-IDF and logistic
+regression model on the same split scored higher (macro AUC 0.96), so these results do not show that
+the image adds anything.
+
 ## Read the results carefully
 - The model reads the report as well as the image, and the labels describe what reports say. Scores are
   **not** a measure of diagnosis from the image alone.
